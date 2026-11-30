@@ -8,13 +8,13 @@ async function seedFuncionario() {
     if (funcionariosCheck.length === 0) {
         await db.insert(funcionario).values([{
             nome: "GustavoSouza",
-            email: "gustavo.oliveirapr06@gmail.com",
+            email: "diretor@email.com",
             senha: "$2b$10$fSRMXki.QAX0XKw53ab/Le5CRiXd9ZxM.u5cjnyHFgUjwstO7Cq4u",
             cargo: "diretor"
         },
         {
             nome: "Eng. Gustavo",
-            email: "gustavo@email.com",
+            email: "fiscal@email.com",
             senha: "$2b$10$fSRMXki.QAX0XKw53ab/Le5CRiXd9ZxM.u5cjnyHFgUjwstO7Cq4u",
             cargo: "fiscal"
         }
@@ -211,7 +211,7 @@ async function seedServicos() {
                 endereco: "23 Sachs Place",
                 lat: -23.593589,
                 lng: -47.450116,
-                imagem: "Sem_imagem.jpg",     
+                imagem: "Sem_imagem.jpg",
                 status: "em_analise",
                 categoria: "rocagem",
                 idUsuario: 1,
@@ -247,7 +247,7 @@ async function seedServicos() {
                 endereco: "3 Main Point",
                 lat: -23.585549,
                 lng: -47.443273,
-                imagem: "Sem_imagem.jpg",              
+                imagem: "Sem_imagem.jpg",
                 status: "cancelada",
                 categoria: "erradicacao",
                 idUsuario: 1,
