@@ -4,7 +4,7 @@ import { usuarios } from "@/lib/db/schema";
 import FormFotoPerfil from "./FormFotoPerfil";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { getSolicitacoesUsuario } from "@/services/getSolicitacoes";
-import { FaCalendarAlt, FaMapPin, FaLeaf, FaClipboardList } from "react-icons/fa";
+import { FaCalendarAlt, FaMapPin, FaClipboardList } from "react-icons/fa";
 import { FiLogOut } from "react-icons/fi";
 import Image from "next/image";
 import ModalLogOut from "@/components/ModalLogOut";
