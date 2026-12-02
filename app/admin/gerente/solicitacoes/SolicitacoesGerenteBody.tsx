@@ -14,8 +14,32 @@ interface SolicitacoesGerenteBodyProps {
 
 const STATUS_BLOQUEADOS = ['em_analise', 'concluida', 'cancelada'];
 
+const OPCOES_FILTRO: { valor: StatusFiltro; rotulo: string }[] = [
+    { valor: 'todas', rotulo: 'TODAS' },
+    { valor: 'pendente', rotulo: 'PENDENTES' },
+    { valor: 'em_analise', rotulo: 'EM ANDAMENTO' },
+    { valor: 'devolvida', rotulo: 'DEVOLVIDAS' },
+    { valor: 'concluida', rotulo: 'CONCLUÍDAS' },
+];
+
 export default function SolicitacoesGerenteBody({ solicitacoesIniciais }: SolicitacoesGerenteBodyProps) {
     const [filtro, setFiltro] = useState<StatusFiltro>('todas');
+
+    const contagemPorStatus = useMemo(() => {
+        const contagens: Record<StatusFiltro, number> = {
+            todas: solicitacoesIniciais.length,
+            pendente: 0,
+            em_analise: 0,
+            devolvida: 0,
+            concluida: 0,
+        };
+        for (const sol of solicitacoesIniciais) {
+            if (sol.status in contagens) {
+                contagens[sol.status as StatusFiltro] += 1;
+            }
+        }
+        return contagens;
+    }, [solicitacoesIniciais]);
 
     const solicitacoesFiltradas = useMemo(() => {
         return solicitacoesIniciais.filter((sol) => {
@@ -47,72 +71,47 @@ export default function SolicitacoesGerenteBody({ solicitacoesIniciais }: Solici
 
     return (
         <>
-            <header className="flex flex-row mx-6 md:mx-12 my-12 justify-between items-end">
-                <div className="flex flex-col gap-1">
-                    <p className="text-sm text-secundaria font-semibold">CENTRAL DE OPERAÇÕES</p>
-                    <h1 className="text-4xl md:text-5xl text-preta font-bold">Gestão de Solicitações</h1>
+            <header className="flex flex-col sm:flex-row mx-4 sm:mx-6 md:mx-12 mt-8 sm:mt-12 mb-6 sm:mb-8 pb-6 border-b border-gray-200 justify-between items-start sm:items-end gap-4">
+                <div className="flex flex-col gap-1.5">
+                    <p className="text-xs sm:text-sm text-secundaria font-semibold tracking-wider uppercase">CENTRAL DE OPERAÇÕES</p>
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl text-preta font-bold tracking-tight">Gestão de Solicitações</h1>
                 </div>
+                <p className="text-xs sm:text-sm text-gray-500 font-medium">
+                    {solicitacoesFiltradas.length} {solicitacoesFiltradas.length === 1 ? 'solicitação exibida' : 'solicitações exibidas'}
+                </p>
             </header>
 
-            <main className="mx-6 md:mx-12 pb-16">
-                {/* Abas de filtro por status */}
-                <header className="flex flex-wrap gap-4 md:gap-6 border-b border-gray-200 pb-3 mb-6">
-                    <button
-                        type="button"
-                        onClick={() => setFiltro('todas')}
-                        className={`font-semibold cursor-pointer pb-2 transition-all duration-100 ${
-                            filtro === 'todas'
-                                ? 'text-gray-900 border-b-2 border-b-black'
-                                : 'text-gray-500 hover:brightness-75'
-                        }`}
-                    >
-                        TODAS ({solicitacoesIniciais.length})
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFiltro('pendente')}
-                        className={`font-semibold cursor-pointer pb-2 transition-all duration-100 ${
-                            filtro === 'pendente'
-                                ? 'text-gray-900 border-b-2 border-b-black'
-                                : 'text-gray-500 hover:brightness-75'
-                        }`}
-                    >
-                        PENDENTES ({solicitacoesIniciais.filter((s) => s.status === 'pendente').length})
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFiltro('em_analise')}
-                        className={`font-semibold cursor-pointer pb-2 transition-all duration-100 ${
-                            filtro === 'em_analise'
-                                ? 'text-gray-900 border-b-2 border-b-black'
-                                : 'text-gray-500 hover:brightness-75'
-                        }`}
-                    >
-                        EM ANDAMENTO ({solicitacoesIniciais.filter((s) => s.status === 'em_analise').length})
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFiltro('devolvida')}
-                        className={`font-semibold cursor-pointer pb-2 transition-all duration-100 ${
-                            filtro === 'devolvida'
-                                ? 'text-gray-900 border-b-2 border-b-black'
-                                : 'text-gray-500 hover:brightness-75'
-                        }`}
-                    >
-                        DEVOLVIDAS ({solicitacoesIniciais.filter((s) => s.status === 'devolvida').length})
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFiltro('concluida')}
-                        className={`font-semibold cursor-pointer pb-2 transition-all duration-100 ${
-                            filtro === 'concluida'
-                                ? 'text-gray-900 border-b-2 border-b-black'
-                                : 'text-gray-500 hover:brightness-75'
-                        }`}
-                    >
-                        CONCLUÍDAS ({solicitacoesIniciais.filter((s) => s.status === 'concluida').length})
-                    </button>
-                </header>
+            <main className="mx-4 sm:mx-6 md:mx-12 pb-16">
+                {/* Opções de filtro por status */}
+                <nav aria-label="Filtrar solicitações por status" className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pb-5 mb-6 border-b border-gray-200">
+                    {OPCOES_FILTRO.map(({ valor, rotulo }) => {
+                        const ativo = filtro === valor;
+                        const quantidade = contagemPorStatus[valor];
+                        return (
+                            <button
+                                key={valor}
+                                type="button"
+                                onClick={() => setFiltro(valor)}
+                                className={`flex items-center justify-between sm:justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xs text-xs sm:text-sm font-semibold cursor-pointer transition-all duration-150 ${
+                                    valor === 'todas' ? 'col-span-2 sm:col-span-1' : ''
+                                } ${
+                                    ativo
+                                        ? 'bg-secundaria text-primaria shadow-xs'
+                                        : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                                }`}
+                            >
+                                <span>{rotulo}</span>
+                                <span
+                                    className={`px-1.5 py-0.5 rounded-xs text-[11px] font-bold ${
+                                        ativo ? 'bg-white/20 text-primaria' : 'bg-gray-100 text-gray-600'
+                                    }`}
+                                >
+                                    {quantidade}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </nav>
                 {/* Lista de Solicitações */}
                 <section>
                     {solicitacoesFiltradas.length === 0 ? (

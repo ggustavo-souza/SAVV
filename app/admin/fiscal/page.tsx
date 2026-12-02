@@ -32,15 +32,18 @@ export default async function HomeFiscal() {
 
     return (
         <>
-            <header className="flex flex-row mx-12 my-16 justify-between items-end">
-                <div className="flex flex-col gap-1">
-                    <p className="text-sm text-secundaria font-semibold">CENTRAL DO FISCAL</p>
-                    <h1 className='text-5xl text-preta font-bold'>Gestão de Tarefas</h1>
+            <header className="flex flex-col sm:flex-row mx-4 sm:mx-6 md:mx-12 mt-8 sm:mt-12 md:mt-16 mb-6 sm:mb-8 pb-6 border-b border-gray-200 justify-between items-start sm:items-end gap-4">
+                <div className="flex flex-col gap-1.5">
+                    <p className="text-xs sm:text-sm text-secundaria font-semibold tracking-wider uppercase">CENTRAL DO FISCAL</p>
+                    <h1 className='text-3xl sm:text-4xl md:text-5xl text-preta font-bold tracking-tight'>Gestão de Tarefas</h1>
                 </div>
+                <p className="text-xs sm:text-sm text-gray-500 font-medium">
+                    {solicitacoes.length} {solicitacoes.length === 1 ? 'tarefa em andamento' : 'tarefas em andamento'}
+                </p>
             </header>
-            <main className="mx-6 md:mx-12 pb-16">
-                <header className='flex flex-row gap-6 py-2'>
-                    <p className="font-semibold text-gray-900 border-b-2 border-b-black cursor-pointer">TODAS</p>
+            <main className="mx-4 sm:mx-6 md:mx-12 pb-16">
+                <header className='flex flex-row gap-6 pb-2 mb-6 border-b border-gray-200'>
+                    <p className="text-sm sm:text-base font-semibold text-gray-900 border-b-2 border-b-black pb-2 -mb-[9px] cursor-pointer">TODAS ({solicitacoes.length})</p>
                 </header>
                 <section>
                     <div className="grid grid-cols-1 gap-4">
