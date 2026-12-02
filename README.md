@@ -16,6 +16,10 @@ Este repositório é referente ao projeto SAVV, uma iniciativa partida dos aluno
 
 O projeto **necessita de um banco de dados conectado para funcionar corretamente**, devido às funcionalidades de back-end já implementadas a fim de já analisar o que estaria correto e o que necessitaria de mudanças.
 
+### -**PORÉM** 
+
+Foi implementado o funcionamento com dados fictícios em memória, para visualização e avaliação do projeto sem a necessidade de configurar ambiente.
+
 ## Como rodar o projeto? 
 
 Devido a arquitetura Next.js, os passos são simples e serão listados a seguir:
@@ -28,7 +32,11 @@ git clone "https://github.com/ggustavo-souza/SAVV.git
 ```
 npm install
 ```
-3. Com as dependências instaladas, resta apenas rodar o servidor da aplicação:
+3. Crie um arquivo .env, e adicione a linha a seguir:
+```
+JWT_SECRET='NAISOdAOIsdoiasjdoJASONDOIAJ09f38905AAHSDoiH'
+```
+4. Com as dependências instaladas, resta apenas rodar o servidor da aplicação:
 ```
 npm run dev
 ```
